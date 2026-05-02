@@ -1,0 +1,40 @@
+<!-- Menu latéral gauche -->
+<div class="side-menu">
+  <nav>
+    <ul>
+      <li class="menu-item menu-current" (click)="onCurrentClick()">
+        <span class="menu-icon"><mat-icon>wb_sunny</mat-icon></span>
+        <span class="menu-label">Actuel</span>
+      </li>
+      <li class="menu-item menu-hourly" (click)="onHourlyClick()">
+        <span class="menu-icon"><mat-icon>calendar_view_day</mat-icon></span>
+        <span class="menu-label">À l’heure</span>
+      </li>
+      <li class="menu-item menu-details" (click)="onDetailsClick()">
+        <span class="menu-icon"><mat-icon>pie_chart</mat-icon></span>
+        <span class="menu-label">Détails</span>
+      </li>
+      <li class="menu-item menu-maps" (click)="onMapsClick()">
+        <span class="menu-icon"><mat-icon>place</mat-icon></span>
+        <span class="menu-label">Cartes</span>
+      </li>
+      <li class="menu-item menu-monthly" (click)="onMonthlyClick()">
+        <span class="menu-icon"><mat-icon>grid_on</mat-icon></span>
+        <span class="menu-label">Mensuelle</span>
+      </li>
+      <li class="menu-item menu-trends" (click)="onTrendsClick()">
+        <span class="menu-icon"><mat-icon>show_chart</mat-icon></span>
+        <span class="menu-label">Tendances</span>
+      </li>
+      <li class="menu-item menu-news" (click)="onNewsClick()">
+        <span class="menu-icon"><mat-icon>article</mat-icon></span>
+        <span class="menu-label" title="Recommandations">Recommandations</span>
+      </li>
+    </ul>
+    <hr class="side-menu-divider">
+    <div class="side-menu-footer" style="display: flex; justify-content: space-between; align-items: center; padding: 0 30px;">
+      <span class="menu-icon" style="cursor:pointer" (click)="onScrollTopClick()"><mat-icon>arrow_upward</mat-icon></span>
+      <span class="menu-icon" style="cursor:pointer" (click)="onRefreshClick()"><mat-icon>refresh</mat-icon></span>
+    </div>
+  </nav>
+</div>

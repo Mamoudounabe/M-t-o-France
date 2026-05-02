@@ -1,0 +1,7 @@
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/bin
+
+# 1. Agrège les données en temps réel (J-1)
+# 2. Exécute la prédiction (pour J+1)
+# Le tout tous les jours à 03h00 du matin
+0 3 * * * root cd /opt/MeteoSphere && docker compose exec -T postgres psql -U admin -d meteo-sphere -c "SELECT refresh_observation_daily();" && docker compose run --rm ml python scripts/deploy.py >> /opt/MeteoSphere/ml/logs/prediction-cron.log 2>&1

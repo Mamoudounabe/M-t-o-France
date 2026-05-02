@@ -1,0 +1,274 @@
+// ─── Variables locales (à adapter selon ton thème global) ───────────────────
+:host {
+  --accent: #534ab7;
+  --accent-hover: #3c3489;
+  --accent-light: #eeedfe;
+  --accent-text: #3c3489;
+  --danger: #a32d2d;
+  --danger-light: #fcebeb;
+  --danger-border: #f09595;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+}
+
+// ─── Conteneur principal ─────────────────────────────────────────────────────
+.account-container {
+  padding: 40px 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+// ─── Section ─────────────────────────────────────────────────────────────────
+.section {
+  display: grid;
+  gap: 20px;
+}
+
+// ─── En-tête ─────────────────────────────────────────────────────────────────
+.section-header {
+  h2 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--app-text);
+  }
+
+  span {
+    font-size: 13px;
+    color: var(--app-muted);
+  }
+}
+
+// ─── Loader ──────────────────────────────────────────────────────────────────
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--app-muted);
+  padding: 24px 0;
+
+  .loading-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--app-card-border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ─── Message d'erreur ────────────────────────────────────────────────────────
+.error-msg {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--danger-light);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-size: 14px;
+  color: var(--danger);
+
+  .error-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--danger);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+}
+
+// ─── Carte ───────────────────────────────────────────────────────────────────
+.card {
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-card-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+// ─── Avatar row ──────────────────────────────────────────────────────────────
+.avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  color: var(--accent-text);
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+
+.avatar-info {
+  .avatar-name {
+    margin: 0 0 2px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--app-text);
+  }
+
+  .avatar-email {
+    margin: 0;
+    font-size: 13px;
+    color: var(--app-muted);
+  }
+}
+
+// ─── Séparateur ──────────────────────────────────────────────────────────────
+.divider {
+  height: 1px;
+  background: var(--app-card-border);
+  margin: 0 -24px; // déborde sur les bords de la carte
+}
+
+// ─── Grille formulaire ───────────────────────────────────────────────────────
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field-full {
+  grid-column: 1 / -1;
+}
+
+// ─── Labels et inputs ────────────────────────────────────────────────────────
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  > span {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--app-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+input {
+  padding: 10px 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--app-card-border);
+  background: var(--app-card-bg);
+  color: var(--app-text);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+  width: 100%;
+
+  &:not(.readonly):focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(83, 74, 183, 0.12);
+  }
+
+  &.readonly {
+    background: color-mix(in srgb, var(--app-card-bg) 60%, transparent);
+    color: var(--app-muted);
+    cursor: default;
+    border-color: transparent;
+  }
+}
+
+// ─── Badge "non modifiable" ──────────────────────────────────────────────────
+.badge-readonly {
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  background: var(--app-card-border);
+  color: var(--app-muted);
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+}
+
+// ─── Boutons ─────────────────────────────────────────────────────────────────
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+%btn-base {
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  transition: background 0.15s, color 0.15s, transform 0.1s;
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.btn-primary {
+  @extend %btn-base;
+  background: var(--accent);
+  color: #fff;
+
+  &:hover {
+    background: var(--accent-hover);
+  }
+}
+
+.btn-ghost {
+  @extend %btn-base;
+  background: transparent;
+  color: var(--app-text);
+  border: 1px solid var(--app-card-border);
+
+  &:hover {
+    background: var(--app-card-border);
+  }
+}
+
+
+.btn-danger {
+  @extend %btn-base;
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+
+  &:hover {
+    background: var(--danger-light);
+  }
+}
+
